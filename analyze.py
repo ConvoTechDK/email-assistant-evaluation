@@ -440,6 +440,7 @@ if tri and ratings:
             hours = (saved_auto + saved_review) / 60
             rows.append([code, f"{vol:.0f}", minutes, f"{hours:.1f}", f"{hours * 300:.0f}"])
     table(["customer", "inquiries per month", "minutes per email", "hours saved per month", "value at 300 DKK per hour"], rows)
+    say("Price tiers for comparison: 999, 1,999 and 3,999 DKK per month per website.\n")
     TABLES["value_estimate"] = rows
     # Sensitivity: the test set is balanced, so 60 percent of its emails are intended for a person; a real inbox
     # has an unknown mix. Value per 100 emails a month at 8 minutes, varying the share of emails that receive a

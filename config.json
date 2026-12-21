@@ -1,0 +1,200 @@
+{
+  "openrouter_base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "models": {
+    "generator": {
+      "id": "openai/gpt-6.2-sol",
+      "provider": "OpenAI",
+      "license": "proprietary",
+      "role": "writes the drafts"
+    },
+    "triage": {
+      "id": "openai/gpt-5-mini",
+      "provider": "OpenAI",
+      "license": "proprietary",
+      "role": "needs-reply classification, topic label and language today; lane, sentiment, urgency, confidence after the SQ1 iteration"
+    },
+    "embedding": {
+      "id": "text-embedding-3-large",
+      "provider": "OpenAI (direct)",
+      "license": "proprietary",
+      "role": "dense retrieval (production)"
+    },
+    "reranker": {
+      "id": "rerank-3",
+      "provider": "Voyage AI",
+      "license": "proprietary",
+      "role": "cross-encoder reranking of the 24 RRF candidates to 12 passages; replaced jina-reranker-v2-base-multilingual (deprecated by Jina, 402 without credit) on the research branch 14 Dec 2026; verified on Danish passages"
+    },
+    "rewriter": {
+      "id": "openai/gpt-5-mini",
+      "provider": "OpenAI",
+      "license": "proprietary",
+      "role": "rewrites chatbot questions into test emails (cheap; property check is done by judge B from another family)"
+    },
+    "judge_a": {
+      "id": "anthropic/claude-sonnet-5.5",
+      "provider": "Anthropic",
+      "license": "proprietary",
+      "role": "judge A after escalation on 14 Dec 2026 (kappa vs author 0.05 to 0.11 with claude-haiku-5.5, below 0.60); ratings, planted errors and both blind comparisons repeated"
+    },
+    "judge_b": {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "provider": "DeepSeek",
+      "license": "open-weight (MIT)",
+      "role": "judge B after escalation on 14 Dec 2026 (kappa vs author 0.18 to 0.21 with deepseek-v4.1-flash-1017, below 0.60); ratings, planted errors and both blind comparisons repeated"
+    },
+    "reference_writer": {
+      "id": "qwen/qwen3.8-max-0902",
+      "provider": "Alibaba (Qwen)",
+      "license": "proprietary",
+      "role": "reference answers (from the 30 knowledge-base chunks most relevant under a local BM25 search, independent of the pipeline's retrieval) and planted-error alterations; fourth family"
+    },
+    "judge_a_strong": {
+      "id": "anthropic/claude-sonnet-5.5",
+      "provider": "Anthropic",
+      "license": "proprietary",
+      "role": "escalation for judge A"
+    },
+    "judge_b_strong": {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "provider": "DeepSeek",
+      "license": "open-weight (MIT)",
+      "role": "escalation for judge B"
+    },
+    "judge_a_small": {
+      "id": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "license": "proprietary",
+      "role": "judge A (small model first; escalate to judge_a_strong if kappa vs author < 0.60 or planted-error sensitivity < 0.80)"
+    },
+    "judge_b_small": {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepSeek",
+      "license": "open-weight (MIT)",
+      "role": "judge B; property check; topic coding (small model first; escalate to judge_b_strong on the same rule)"
+    }
+  },
+  "customers": {
+    "A": "housing association A",
+    "B": "housing association B",
+    "C": "service company C"
+  },
+  "sample": {
+    "n_total": 200,
+    "per_customer": {
+      "A": 80,
+      "B": 80,
+      "C": 40
+    },
+    "seed": 2026
+  },
+  "properties": {
+    "sentiment": [
+      "neutral",
+      "mildly negative",
+      "upset"
+    ],
+    "urgency": [
+      "none",
+      "time-bound"
+    ],
+    "complexity": [
+      "one question",
+      "several questions"
+    ]
+  },
+  "human_sample": {
+    "n_drafts": 100,
+    "n_planted": 30,
+    "seed": 2027
+  },
+  "temperature": 0,
+  "max_tokens": 1200,
+  "export_facts_2026_12_14": {
+    "conversations": {
+      "A": 1505,
+      "B": 1644,
+      "C": 283
+    },
+    "multi_turn_share": {
+      "A": 0.461,
+      "B": 0.358,
+      "C": 0.276
+    },
+    "bot_answered": {
+      "A": 0.732,
+      "B": 0.78,
+      "C": 0.576
+    },
+    "distinct_topic_labels": {
+      "A": 714,
+      "B": 656,
+      "C": 187
+    },
+    "pii_replacements": {
+      "addresses": 123,
+      "customer_names": 119,
+      "names": 74,
+      "phones": 11,
+      "ids": 11,
+      "emails": 8,
+      "cpr": 0,
+      "dob": 0,
+      "topic_label_customer_names": 50,
+      "topic_label_names": 2
+    },
+    "note": "A has only 30, 19 and 76 conversations in April to June and 286 to 384 per month from July; mention in the report"
+  },
+  "reference_kb_passages": 30,
+  "escalation_rule": {
+    "min_kappa_vs_author": 0.6,
+    "min_planted_sensitivity": 0.8
+  },
+  "cost_estimate_usd_2026_12_14": {
+    "generation_gpt6.2sol_800_drafts": 10,
+    "judges_small": 2,
+    "reference_answers_bm25": 4,
+    "rewrite_check_topics_planted": 1,
+    "total": 17,
+    "note": "generation through the production model is the floor; judges escalated to Sonnet 5.5 + V4 Pro would add about 10"
+  },
+  "style_data": {
+    "A": "public_texts",
+    "B": "public_texts",
+    "C": "public_texts",
+    "note": "customers without an email channel: tone profile and style examples from 8-10 public organization texts via the production functions; held_out texts reserved for the judges' tone comparison; ConvoTech repo research/style_texts/<code>.jsonl"
+  },
+  "batch_runner": {
+    "path": "ConvoTech application/research/batch_run.py",
+    "tools": "disabled",
+    "writes": "none",
+    "temperature": 0,
+    "generator_env": "EMAIL_DRAFT_MODEL=openai/gpt-6.2-sol must be set explicitly"
+  },
+  "wixqa_files": {
+    "expertwritten": "data/wixqa/expertwritten.jsonl (200 rows: question, answer, article_ids)",
+    "kb_corpus": "data/wixqa/wix_kb_corpus.jsonl (6,221 rows: id, url, title, contents, html_content, article_type)",
+    "downloaded": "2026-12-14"
+  },
+  "reasoning": {
+    "enabled": false
+  },
+  "reasoning_overrides": {
+    "openai/gpt-5-mini": {
+      "effort": "low"
+    },
+    "qwen/qwen3.8-max-0902": {
+      "effort": "low"
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "effort": "low"
+    }
+  },
+  "reasoning_note": "OpenRouter rejects reasoning.enabled=false for gpt-5-mini and Qwen3.8 (400 'Reasoning is mandatory'); they run at low effort instead (verified 14 Dec 2026: gpt-5-mini low = about 100 reasoning tokens, minimal = 0 but followed the rewrite constraints poorly).",
+  "escalation_applied": {
+    "date": "2026-12-14",
+    "reason": "kappa vs author below 0.60 on all three dimensions for both small judges (planted-error sensitivity was above 0.80 for both)",
+    "small_round_files": "data/ratings/round2_small/"
+  }
+}

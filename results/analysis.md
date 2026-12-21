@@ -337,7 +337,6 @@ Triage at 0.85: automatic 32%, draft for review 10%, human 58%. Full configurati
 | C | 40 | 8 | 0.5 | 163 |
 | C | 40 | 12 | 0.8 | 244 |
 
-Price tiers for comparison: 999, 1,999 and 3,999 DKK per month per website.
 
 Sensitivity per 100 emails a month at 8 minutes per email: draft share (emails in the automatic or review lane; the test set gives 42 percent because 60 percent of its emails are intended for a person by design) against the time a minor-edit draft saves.
 
